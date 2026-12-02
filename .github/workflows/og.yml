@@ -1,0 +1,20 @@
+name: add og
+on:
+  push:
+    paths:
+      - .github/workflows/og.yml
+permissions:
+  contents: write
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://github.com/user-attachments/assets/c618cf50-2e95-4931-a76e-3e371833be9e -o og.png
+          file og.png
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add og.png
+          git commit -m "Add og.png"
+          git push
