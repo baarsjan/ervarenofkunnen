@@ -1,0 +1,22 @@
+name: decode og
+on:
+  push:
+    paths:
+      - og.b64
+permissions:
+  contents: write
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d og.b64 > og.png
+          file og.png
+          git rm -q --cached og.b64
+          rm og.b64
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add og.png
+          git commit -m "Update og.png"
+          git push
